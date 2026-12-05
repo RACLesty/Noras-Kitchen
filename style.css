@@ -1,0 +1,195 @@
+
+/* Global Settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #210000;
+    background-image: url("images/Background.png");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 100% 100%;
+    background-attachment: fixed;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Animated Fire Layer */
+
+#fireCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Main Container */
+
+.container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    padding: 20px;
+    gap: 15px;
+}
+
+/* Nora's Kitchen Logo */
+
+.logo {
+    width: 80%;
+    max-width: 420px;
+    height: auto;
+    filter: drop-shadow(0 0 20px #ff450055);
+    animation: floating 4s ease-in-out infinite;
+}
+
+/* Follow Us Image */
+
+.follow-us {
+    width: 65%;
+    max-width: 350px;
+    height: auto;
+}
+
+/* Social Media Icons */
+
+.social-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.social-links a {
+    display: block;
+    width: 25%;
+    max-width: 130px;
+    border-radius: 25%;
+    transition: transform 0.3s ease,
+                filter 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.social-links img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+    transform: scale(1.12) translateY(-5px);
+    filter: brightness(1.2)
+            drop-shadow(0 0 15px orange);
+}
+
+.social-links a:active {
+    transform: scale(0.92);
+}
+
+/* Food Image */
+
+.food {
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+    filter: drop-shadow(0 8px 15px #000);
+}
+
+/* Floating Logo Animation */
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Desktop Layout */
+
+@media (min-width: 768px) {
+
+    .container {
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .logo {
+        width: 32vw;
+        max-width: 380px;
+        max-height: 43vh;
+        object-fit: contain;
+    }
+
+    .follow-us {
+        max-width: 300px;
+    }
+
+    .social-links {
+        gap: 30px;
+    }
+
+    .social-links a {
+        max-width: 115px;
+    }
+
+    .food {
+        max-width: 750px;
+        max-height: 27vh;
+        object-fit: contain;
+    }
+}
+
+/* Small Mobile Devices */
+
+@media (max-width: 400px) {
+
+    .container {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .social-links {
+        gap: 10px;
+    }
+
+    .social-links a {
+        width: 29%;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .logo {
+        animation: none;
+    }
+
+    .social-links a {
+        transition: none;
+    }
+
+    #fireCanvas {
+        display: none;
+    }
+}
